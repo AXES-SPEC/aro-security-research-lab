@@ -11,3 +11,4 @@ Research is organized by subject. Each project should begin with a written objec
 - [Checker task execution and evidence validation review](workload/checker-task-execution-evidence-review.md)
 - [EVM reward distribution and slashing review](workload/evm-reward-distribution-and-slashing-review.md)
 - [Substrate staking and slashing interface review](workload/substrate-staking-and-slashing-interface-review.md)
+- [Edge Node Checker task-response review](workload/edge-node-checker-task-response-review.md)
