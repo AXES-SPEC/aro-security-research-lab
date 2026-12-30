@@ -1,24 +1,21 @@
-# ARO Node Doctor integration
+# ARO Node Doctor — separate project
 
-Existing project: https://github.com/AXES-SPEC/Aro-node-doctor
+Repository: https://github.com/AXES-SPEC/Aro-node-doctor
 
-ARO Node Doctor is an existing diagnostic tool maintained in its own repository. This lab will treat it as a research instrument and integration point, not recreate its existing checks.
+ARO Node Doctor is an independent diagnostic utility maintained separately by AXES-SPEC. It is not an official ARO Network tool.
 
-## Integration principles
+It is **not a dependency, foundation, or required component** of ARO Security Research Lab. The research lab must stand on its own and focus on ARO Network's documented architecture, public source code, and properly authorized research.
 
-- Keep the original ARO Node Doctor repository as the source of truth.
-- Review its actual capabilities before proposing extensions.
-- Prefer read-only checks and explicit operator consent.
-- Avoid collecting or printing secrets and unnecessary personal data.
-- Document false-positive risks and test coverage for each new check.
-- Respect the original project's license and attribution requirements.
+## Limited optional use
 
-## Planned work
+If a future research question concerns the operator's own machine or node environment, Node Doctor may provide supporting host-level observations. Such observations must not be presented as proof of an ARO-wide issue or a vulnerability in ARO's protocol.
 
-1. Map existing diagnostics to the lab's research areas.
-2. Identify gaps using evidence from the current implementation.
-3. Propose small, independently testable defensive checks.
-4. Validate checks on an owned node before release.
-5. Publish findings with limitations and remediation guidance.
+## Rules
 
-No code is copied into this directory at this stage.
+- Do not duplicate Node Doctor functionality in this repository.
+- Do not assume its checks accurately represent ARO's internal security.
+- Review its implementation before relying on any output.
+- Keep any use optional, scoped, and clearly attributed.
+- Do not test ARO-owned infrastructure without explicit authorization.
+
+No code is copied into this directory.
