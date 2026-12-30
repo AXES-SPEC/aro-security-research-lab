@@ -7,5 +7,6 @@ Research is organized by subject. Each project should begin with a written objec
 - [RPC and API security](rpc-api-security/README.md)
 - [Node integrity](node-integrity/README.md)
 - [Workload security](workload/README.md)
+- [Checker and Scheduler architecture review](workload/checker-scheduler-architecture-review.md)
 - [EVM reward distribution and slashing review](workload/evm-reward-distribution-and-slashing-review.md)
 - [Substrate staking and slashing interface review](workload/substrate-staking-and-slashing-interface-review.md)
