@@ -6,3 +6,4 @@ Research is organized by subject. Each project should begin with a written objec
 - [Network resilience](network-resilience/README.md)
 - [RPC and API security](rpc-api-security/README.md)
 - [Node integrity](node-integrity/README.md)
+- [Workload security](workload/README.md)
