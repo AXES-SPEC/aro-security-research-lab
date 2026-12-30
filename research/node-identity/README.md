@@ -88,3 +88,8 @@ The Express wrapper also installs CORS middleware with `origin: true` and `crede
 The public signal-server code contains an identity and authorization flow involving a Base64-encoded token payload and Redis-backed checks for user, node, IP, and tap-session membership. It also contains configuration-dependent behavior around public-IP validation and CORS that deserves clarification.
 
 **No confirmed security vulnerability has been established.** The next responsible step is to map the repository's deployment role and obtain clarification about production configuration and token lifecycle before any further security testing.
+
+
+## Additional report
+
+- [Research 004 — On-Chain Node Identity and Registration Review](./on-chain-node-identity-review.md)
