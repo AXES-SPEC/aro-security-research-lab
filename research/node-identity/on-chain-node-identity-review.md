@@ -125,3 +125,64 @@ Public ARO SDK types expose a structured Edge Node record, a separate user recor
 This is enough to map the public identity data model and define the next source-review questions. It is not enough to conclude that the node authentication implementation is secure or insecure.
 
 **No vulnerability has been demonstrated.**
+
+
+## 10. Follow-up — authorization interface review (30 December 2026)
+
+A second pass examined the generated transaction and error definitions in the same SDK snapshot, and checked the public ARO GitHub organization for a corresponding runtime implementation.
+
+### 10.1 What the generated SDK adds
+
+The SDK's `augment-api-errors.ts` describes these Edge Node pallet errors:
+
+- `IllegalSuperior`: “Tx caller is not superior”
+- `UserIdNotMatch`: the supplied user ID does not match the node's currently bound user ID
+- `NodeAlreadyBound`, `NodeNotBoundYet`, `NodeNotFound`, and `UserNotFound`
+- length and batch-limit errors for node IDs, public keys, user IDs, region codes, and batches
+
+The User pallet error list includes:
+
+- `IllegalSuperior`: “Tx caller is not superior”
+- `InvalidSignature`: “Invalid EVM signature”
+- `InvalidEvmAddress`, `InvalidUserId`, and existence/lookup errors
+
+These descriptions are useful evidence that the Edge Node and User pallets distinguish a privileged “superior” transaction caller, and that the EVM-account binding path has a signature-validation error. They do not reveal how the superior is selected, what account is configured as superior, or the exact signature verification algorithm.
+
+### 10.2 What the call interfaces do — and do not — expose
+
+The generated Edge Node calls take these explicit parameters:
+
+- `bindNode(nodeId, userId, nodePubkey, regionCode)`
+- `unbindNode(nodeId, userId)`
+- `resetNodePubkey(nodeId, nodePubkey)`
+
+There is no separate node-private-key signature or proof-of-possession parameter in these call signatures. The calls are submitted as ordinary chain extrinsics, which are signed by a chain account through the SDK.
+
+This means the public interface does **not expose an explicit node-key possession proof as a call argument** for binding or resetting the key. It does not prove that no such check exists elsewhere: runtime code could derive or validate additional properties, and node authentication may occur in a separate off-chain protocol. The generated interface cannot settle that question.
+
+The `UserIdNotMatch` error suggests that at least one Edge Node operation checks consistency between a supplied user ID and the node's currently bound user ID. The SDK metadata does not identify which calls use that check or show the complete authorization flow.
+
+### 10.3 Public runtime-source availability
+
+The SDK README identifies the underlying chain repository as `AroNetwork/aro-chain` and explains that generated types are produced from chain metadata obtained through `state_getMetadata`. However, the runtime source repository was not available in the public ARO organization repository listing reviewed for this follow-up. The accessible public SDK is therefore an interface/metadata artifact, not the Rust dispatch implementation needed to inspect origin checks and key validation directly.
+
+This is a public-visibility limitation, not evidence that the runtime source is absent internally or that the implementation lacks controls.
+
+### 10.4 Updated assessment
+
+| Question | Evidence-based status |
+|---|---|
+| Are node binding operations protected by a privileged caller check? | The SDK error metadata documents an `IllegalSuperior` error for the Edge Node pallet. This strongly indicates a superior-role authorization check exists in at least one Edge Node dispatch path; the exact calls and role configuration remain unknown. |
+| Is the EVM-account binding signature validated? | The User pallet exposes an `InvalidSignature` error and a `bindEvmAccount` call with an `evmSignature` parameter. Exact message, signer, freshness, and replay protections remain unknown. |
+| Does `bindNode` prove possession of the node private key? | Not established. No explicit node-key proof parameter appears in the generated call signature; runtime and off-chain authentication code are unavailable in this review. |
+| Is `resetNodePubkey` restricted to an authorized actor? | The Edge Node pallet exposes `IllegalSuperior`, but the generated SDK does not map that error to a specific call. Exact reset authorization remains unverified. |
+| Can a bound user's identity be checked? | The pallet defines `UserIdNotMatch` with a description referring to the node's current bound user ID. The precise call path is not exposed by the generated error metadata. |
+
+### 10.5 Next questions for ARO
+
+1. Does the `superior` role authorize `registerNode`, `bindNode`, `unbindNode`, and `resetNodePubkey`, and how is that role controlled and audited?
+2. Does the node prove possession of its new private key when `bindNode` or `resetNodePubkey` is called, or is possession first checked during a separate network handshake?
+3. Are node keys distinct from chain-account keys and EVM-account signatures?
+4. Can ARO provide the public runtime pallet source or a security-focused explanation of the relevant dispatch checks?
+
+No transactions were submitted, no chain endpoint was queried, and no live system was tested. No vulnerability has been demonstrated.
