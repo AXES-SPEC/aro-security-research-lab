@@ -74,3 +74,31 @@ The developer guide currently describes the application platform, SDKs, and APIs
 ARO's public documentation identifies several security-critical trust boundaries: Edge Node to Keeper communication, peer-to-peer data transfer, workload-proof generation and validation, and Keeper consensus. These are appropriate areas for further study.
 
 **No vulnerability has been demonstrated by this desk review.**
+
+
+## 8. Communication-boundary clarification (30 December 2026)
+
+A follow-up review of the current ARO documentation clarifies three separate communication relationships:
+
+- **Edge Node ↔ Edge Node:** the Network Topology page says Edge Nodes connect with one another through PeerDTS. The PeerEdge page describes PeerDTS as ARO's proprietary peer-to-peer transmission protocol.
+- **Edge Node ↔ Keeper Node:** the Network Topology page describes long-lasting WebSocket connections from each Edge Node to multiple Keeper Nodes, with periodic rotation.
+- **Keeper Node ↔ Keeper Node:** the Network Topology page says Keeper Nodes are fully interconnected to support global consensus.
+
+Sources:
+- [ARO PeerEdge](https://docs.aro.network/aro-network/peer-edge/)
+- [ARO Network Topology](https://docs.aro.network/aro-network/network/)
+
+### Signal-server relationship remains unconfirmed
+
+The reviewed documentation does not identify `aro-ext-signal-server` as the implementation of PeerDTS, as the WebSocket service used for Edge-to-Keeper monitoring, or as a component of either path. The public repository's relationship to deployed ARO infrastructure therefore remains an open question.
+
+A clarification request has been sent to the ARO team. Their response indicated that the technical team would need to confirm the signal server's role, authentication mechanisms, deployment configuration, and the appropriate channel for security findings. Until that confirmation arrives, this report makes no claim about the server's production use.
+
+### Updated research questions
+
+1. Which component establishes the documented Edge-to-Keeper WebSocket connections?
+2. Does `aro-ext-signal-server` support Edge Node connectivity, a separate extension/client feature, or another function?
+3. Are PeerDTS data transport and signaling handled by separate components?
+4. Which service issues and validates the credentials used for each connection, and what are the lifecycle and revocation rules?
+
+**Research status:** Documentation review only. No live infrastructure was tested. No vulnerability is established.
