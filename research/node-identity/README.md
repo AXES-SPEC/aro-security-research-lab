@@ -93,3 +93,5 @@ The public signal-server code contains an identity and authorization flow involv
 ## Additional report
 
 - [Research 004 — On-Chain Node Identity and Registration Review](./on-chain-node-identity-review.md)
+
+- [Research 005 — Privileged Control-Plane and Manager Authentication Interface Review](./privileged-control-plane-review.md)
