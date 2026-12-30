@@ -1,45 +1,49 @@
 # ARO Security Research Lab
 
-An independent, open-source research initiative focused on improving the security, reliability, and operational resilience of ARO Network node infrastructure.
+An independent, open-source research initiative studying the security, reliability, and resilience of ARO Network.
 
 ## Mission
 
-Produce careful, reproducible research, practical defensive guidance, and open-source diagnostic improvements for node operators.
+Produce careful, reproducible research, technical analysis, defensive guidance, and responsible security disclosures where appropriate.
 
 ## Research principles
 
 - **Authorization first:** Test only systems we own or have explicit permission to assess.
-- **Minimize impact:** Prefer read-only, non-destructive methods. No denial-of-service, brute force, credential attacks, or intrusive scanning.
+- **Minimize impact:** Prefer documentation review, source review, and safe read-only methods. No denial-of-service, brute force, credential attacks, or intrusive scanning.
 - **Protect information:** Never commit credentials, private keys, tokens, personal data, or sensitive logs.
-- **Reproducibility:** Record the environment, method, timestamps, evidence, and limitations.
+- **Reproducibility:** Record sources, environment, method, timestamps, evidence, and limitations.
 - **Responsible disclosure:** Report suspected vulnerabilities privately and coordinate before publishing sensitive details.
-- **Evidence over claims:** Clearly distinguish confirmed findings, observations, hypotheses, and recommendations.
+- **Evidence over claims:** Clearly distinguish official documentation, independent analysis, hypotheses, observations, and verified findings.
 
 ## Research areas
 
-- Node security and host hardening
-- DNS and network resilience
-- RPC and API security within an authorized scope
-- Node integrity, service health, and uptime consistency
-- Software supply-chain and dependency security
+- ARO architecture and trust assumptions
+- Edge Node and Keeper Node security
+- Peer-to-peer communication and network resilience
+- Workload verification and consensus security
+- RPC, APIs, software integrity, and update mechanisms where scope and evidence permit
+
+## Independence
+
+This is an independent community research project. It is not operated, endorsed, or maintained by ARO Network or its developers, and it is not an official ARO security audit or disclosure channel.
+
+Research will begin with publicly available ARO documentation and source code. Any testing of live ARO infrastructure requires explicit authorization from the relevant owner.
 
 ## ARO Node Doctor
 
-This lab builds on [ARO Node Doctor](https://github.com/AXES-SPEC/Aro-node-doctor), an existing diagnostic project maintained separately by AXES-SPEC. We will reuse its capabilities and avoid duplicating its functionality.
-
-The integration plan is in [tools/aro-node-doctor](tools/aro-node-doctor/README.md). The original repository remains the source of truth for the tool's implementation.
+[ARO Node Doctor](https://github.com/AXES-SPEC/Aro-node-doctor) is a separate, independently maintained diagnostic utility. It is not an official ARO tool and is not the foundation or prerequisite of this research lab. It may be referenced only when its own diagnostic data is relevant to a clearly scoped investigation.
 
 ## Repository map
 
 - `research/` — research plans and technical notes
 - `reports/` — reviewed research reports
 - `recommendations/` — defensive guidance
-- `tools/` — tool integration notes and development
+- `tools/` — optional research utilities
 - `docs/` — methodology and report templates
 
 ## Responsible reporting
 
-Do not publish exploitable vulnerabilities or sensitive evidence in public issues. See [SECURITY.md](SECURITY.md). This project is independent and is not an official ARO Network disclosure channel.
+Do not publish exploitable vulnerabilities or sensitive evidence in public issues. See [SECURITY.md](SECURITY.md).
 
 ## Project status
 
