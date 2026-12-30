@@ -1,0 +1,8 @@
+# Research programme
+
+Research is organized by subject. Each project should begin with a written objective, authorized scope, safe methodology, and expected evidence.
+
+- [Node security](node-security/README.md)
+- [Network resilience](network-resilience/README.md)
+- [RPC and API security](rpc-api-security/README.md)
+- [Node integrity](node-integrity/README.md)
