@@ -1,4 +1,4 @@
-# Research 003 — Static Review of ARO EVM Contracts
+# Research 012 — Static Review of ARO EVM Contracts
 
 **Review date:** 2026-12-31  
 **Repository reviewed:** [aro-network/aro-evm-contract](https://github.com/aro-network/aro-evm-contract)  
