@@ -17,3 +17,4 @@ Research is organized by subject. Each project should begin with a written objec
 - [Research 014 — Node Serial Number and Device-Binding Lifecycle Review](node-identity/node-serial-number-device-binding-review.md)
 - [Research 015 — ARO Node Host Privileges and Process-Isolation Documentation Review](node-integrity/aro-node-host-privileges-process-isolation-review.md)
 - [Research 016 — ARO Local Web Console and Management Interface Security Review](node-integrity/aro-local-web-console-management-interface-review.md)
+- [Research 017 — ARO Node Local Data Storage and Secrets-Handling Review](node-integrity/aro-node-local-data-storage-secrets-review.md)
