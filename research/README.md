@@ -14,3 +14,4 @@ Research is organized by subject. Each project should begin with a written objec
 - [Edge Node Checker task-response review](workload/edge-node-checker-task-response-review.md)
 - [Research 012 — Static Review of ARO EVM Contracts](smart-contracts/README.md)
 - [Research 013 — ARO Node Software Supply-Chain and Update-Security Documentation Review](node-integrity/aro-node-software-supply-chain-review.md)
+- [Research 014 — Node Serial Number and Device-Binding Lifecycle Review](node-identity/node-serial-number-device-binding-review.md)
