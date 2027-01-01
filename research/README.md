@@ -19,3 +19,4 @@ Research is organized by subject. Each project should begin with a written objec
 - [Research 016 — ARO Local Web Console and Management Interface Security Review](node-integrity/aro-local-web-console-management-interface-review.md)
 - [Research 017 — ARO Node Local Data Storage and Secrets-Handling Review](node-integrity/aro-node-local-data-storage-secrets-review.md)
 - [Research 018 — ARO RPC Exposure and Sensitive Method Access-Control Review](rpc-api-security/aro-rpc-exposure-sensitive-method-access-control-review.md)
+- [Research 019 — ARO RPC Configuration and Default Security Settings Review](rpc-api-security/aro-rpc-configuration-default-security-settings-review.md)
